@@ -51,3 +51,5 @@ Keep credentials out of Git. Do not deploy the API publicly without reviewing ac
 ## Checks
 
 Run `npm run build` in the root and `npm run check` in `backend/`. GitHub Actions installs dependencies from both lockfiles, builds the frontend and checks API JavaScript syntax. Database integration and browser tests are not covered yet.
+
+The root `.npmrc` enables legacy peer resolution for Create React App 5's outdated optional TypeScript peer requirement. This is a compatibility measure for the existing JavaScript client, not a dependency security upgrade.
