@@ -11,8 +11,8 @@ const ExploreCard = ({ restaurant, i }) => {
   const offers = restaurant?.bulkOffers ?? [];
   const cuisines = restaurant?.info?.cuisine
     ?.map((item) => item.name)
-    .slice(0, 3);
-  const bottomContainers = restaurant?.bottomContainers;
+    .slice(0, 3) ?? [];
+  const bottomContainers = restaurant?.bottomContainers ?? [];
   const goldOff = restaurant?.gold?.text;
   const proOff = offers.length > 1 ? offers[0].text : null;
   const discount =
@@ -40,11 +40,11 @@ const ExploreCard = ({ restaurant, i }) => {
         )}
       </div>
       <div className="res-row">
-        {cuisines.length && (
+        {cuisines.length > 0 && (
           <div className="res-cuisine">
             {cuisines.map((item, i) => {
               return (
-                <span className="res-cuisine-tag">
+                <span className="res-cuisine-tag" key={`${item}-${i}`}>
                   {item}
                   {i !== cuisines.length - 1 && ","}
                 </span>
@@ -59,7 +59,7 @@ const ExploreCard = ({ restaurant, i }) => {
           <div className="card-seperator"></div>
           <div className="explore-bottom">
             <img
-              src={bottomContainers[0]?.image.url}
+              src={bottomContainers[0]?.image?.url}
               style={{ height: "18px" }}
               alt={bottomContainers[0]?.text}
             />

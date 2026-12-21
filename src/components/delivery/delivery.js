@@ -4,7 +4,7 @@ import FilterComponent from "../commonComponents/filterComponent/filterComponent
 import DeliveryCollections from "./deliveryCollections/deliveryCollections";
 import TopBrands from "./topBrands/topBrands";
 import ExploreSection from "../commonComponents/exploreSection/exploreSection";
-import { restaurants } from "../../data/rstaurants";
+import restaurants from "../../data/restaurants.json";
 
 const deliveryFilters = [
   {

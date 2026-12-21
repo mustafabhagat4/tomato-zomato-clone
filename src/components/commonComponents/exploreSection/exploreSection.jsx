@@ -8,7 +8,7 @@ const ExploreSection = ({ list, collectionName }) => {
       <div className="collection-title">{collectionName}</div>
       <div className="explore-grid">
         {list.map((restaurant, i) => {
-          return <ExploreCard restaurant={restaurant} i={i} />;
+          return <ExploreCard key={restaurant.info?.resId ?? i} restaurant={restaurant} i={i} />;
         })}
       </div>
     </div>

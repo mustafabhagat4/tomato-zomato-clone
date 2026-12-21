@@ -1,5 +1,5 @@
 import React from "react";
-import { nightLife } from "../../data/nightLife";
+import nightLife from "../../data/nightLife.json";
 import Collection from "../commonComponents/collections/collection";
 import "./nightLife.css";
 import FilterComponent from "../commonComponents/filterComponent/filterComponent";

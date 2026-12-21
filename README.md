@@ -1,50 +1,48 @@
-# Zomato-Style Food Ordering Platform
+# Tomato
 
-A full-stack food ordering application featuring restaurant listings, menu browsing, and order workflows. This project was developed during a Software Development Engineer internship with AICTE and EY Global Delivery Services.
+A Zomato-inspired restaurant browsing demo built during an AICTE and EY Global Delivery Services internship. It recreates delivery, dining and nightlife listing screens using sample restaurant data.
 
-## Technology
+## Run the client
 
-- React 18 and Create React App
-- Node.js and Express
-- MongoDB with Mongoose
-- JWT authentication
-- bcryptjs for password hashing
+Install Node.js and npm, then run from the repository root:
 
-## Repository structure
-
-The repository contains a React client and a Node/Express API. The root package manifest includes the client dependencies; backend dependencies are in `backend/package.json`.
-
-## Getting started
-
-### Prerequisites
-
-- Node.js and npm
-- MongoDB
-
-### Client
-
-From the repository root:
-
-```bash
-npm install
+```sh
+npm ci
 npm start
 ```
 
-The client development server starts using Create React App.
+Open http://localhost:3000. The bundled JSON fixtures make the browsing interface independent of MongoDB. Use `npm run build` for a production build.
 
-### API
+## Run the API
 
-Install the backend dependencies:
+The Express API is a separate exercise in MongoDB-backed restaurant listings. Start a local MongoDB instance or provide a database URI, then:
 
-```bash
+```sh
 cd backend
-npm install
+npm ci
+cp .env.example .env
+npm start
 ```
 
-Configure the environment variables required by the API in a local `.env` file, then start the server using the project's entry point.
+On Windows PowerShell use `Copy-Item .env.example .env`. Set the database URI in the local file. The API defaults to port 5000.
 
-> Do not commit real credentials or secrets. Add a sanitized `.env.example` when documenting the API configuration.
+| Method | Route |
+| --- | --- |
+| GET | /api/restaurants |
+| GET | /api/diningout |
+| GET | /api/nightlife |
 
-## Project notes
+The collections must be populated separately for the API to return data. JSON examples are in `backend/data/`.
 
-This repository is a learning and portfolio project. Review the implementation and configuration before deploying it publicly. Add screenshots, a live demo, and complete API setup details as those become available.
+## Layout
+
+- `src/components/` – React screens, cards and shared UI
+- `src/data/` – client-side sample listings
+- `backend/routes/` – Express routes
+- `backend/models/` – Mongoose models
+
+## Scope
+
+This is a learning project, not an operational food delivery service. The client uses fixtures rather than live ordering. Authentication and order models are present but not integrated into the running client/API. Images and branding are third-party references; the sample listings are not current restaurant information.
+
+Keep credentials out of Git. Do not deploy the API publicly without reviewing access controls, database configuration and dependencies.

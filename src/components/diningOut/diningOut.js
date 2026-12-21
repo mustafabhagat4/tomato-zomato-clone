@@ -1,7 +1,7 @@
 import React from "react";
 import "./diningOut.css";
 import Collection from "../commonComponents/collections/collection";
-import { diningOut } from "../../data/diningOut";
+import diningOut from "../../data/diningOut.json";
 
 import ExploreSection from "../commonComponents/exploreSection/exploreSection";
 import FilterComponent from "../commonComponents/filterComponent/filterComponent";
@@ -50,14 +50,14 @@ const collectionList = [
     places: "9 Places",
   },
   {
-    id: 6,
+    id: 7,
     title: "Legends of Delhi",
     cover:
       "https://b.zmtcdn.com/data/collections/ef4da4077aae068ea1e4410eefb5aec5_1660735784.jpg?output-format=webp",
     places: "17 Places",
   },
   {
-    id: 6,
+    id: 8,
     title: "World on Your Plate",
     cover:
       "https://b.zmtcdn.com/data/collections/d9eea3ef785def3a1d4e19c89bf19b11_1660816040.jpg?output-format=webp",
@@ -94,7 +94,7 @@ const diningList = diningOut;
 const DiningOut = () => {
   return (
     <div>
-      <Collection list={collectionList} />;
+      <Collection list={collectionList} />
       <div className="max-width">
         <FilterComponent filterList={diningFilters} />
       </div>
