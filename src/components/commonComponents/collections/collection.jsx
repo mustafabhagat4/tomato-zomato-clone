@@ -29,7 +29,7 @@ const Collection = ({ list }) => {
         </div>
         <Slider {...settings}>
           {list.map((item) => (
-            <div>
+            <div key={item.id}>
               <div className="collection-cover">
                 <img
                   src={item.cover}

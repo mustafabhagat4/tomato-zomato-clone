@@ -24,10 +24,11 @@ cp .env.example .env
 npm start
 ```
 
-On Windows PowerShell use `Copy-Item .env.example .env`. Set the database URI in the local file. The API defaults to port 5000.
+On Windows PowerShell use `Copy-Item .env.example .env`. Set the database URI in the local file. The API binds to 127.0.0.1:5000 by default and starts listening only after MongoDB connects.
 
 | Method | Route |
 | --- | --- |
+| GET | /health |
 | GET | /api/restaurants |
 | GET | /api/diningout |
 | GET | /api/nightlife |
@@ -46,3 +47,7 @@ The collections must be populated separately for the API to return data. JSON ex
 This is a learning project, not an operational food delivery service. The client uses fixtures rather than live ordering. Authentication and order models are present but not integrated into the running client/API. Images and branding are third-party references; the sample listings are not current restaurant information.
 
 Keep credentials out of Git. Do not deploy the API publicly without reviewing access controls, database configuration and dependencies.
+
+## Checks
+
+Run `npm run build` in the root and `npm run check` in `backend/`. GitHub Actions installs dependencies from both lockfiles, builds the frontend and checks API JavaScript syntax. Database integration and browser tests are not covered yet.

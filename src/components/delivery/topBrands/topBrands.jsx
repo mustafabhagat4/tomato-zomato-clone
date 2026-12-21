@@ -85,13 +85,13 @@ const TopBrands = () => {
       <Slider {...settings}>
         {brandList.map((brand) => {
           return (
-            <div className="top-brand-container">
+            <div className="top-brand-container" key={brand.id}>
               <div className="brand-image-container">
                 <div className="brand-title-time">
                   <img
                     src={brand.cover}
                     className="top-brand-image"
-                    alt="brand.title"
+                    alt={brand.title}
                   />
                 </div>
 

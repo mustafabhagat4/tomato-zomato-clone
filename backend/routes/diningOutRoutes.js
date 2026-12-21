@@ -12,7 +12,8 @@ router.get("/", async (req, res) => {
     const diningPlaces = await DiningOut.find();
     res.json(diningPlaces);
   } catch (error) {
-    res.status(500).json({ error: error.message });
+    console.error("Restaurant lookup failed.");
+    res.status(500).json({ error: "Unable to load listings." });
   }
 });
 
